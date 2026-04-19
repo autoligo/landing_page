@@ -1190,6 +1190,23 @@
     }
     .cta-note a { color: var(--accent); text-decoration: none; }
     .cta-note a:hover { text-decoration: underline; }
+    .cta-form-status {
+      max-width: 440px;
+      margin: 0 auto 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-2);
+      min-height: 0;
+    }
+    .cta-form-status.cta-form-error {
+      color: #f0a8a8;
+    }
+    .cta-form .field-error {
+      display: block;
+      font-size: 12px;
+      color: #f0a8a8;
+      margin-top: 4px;
+    }
 
     /* ── FOOTER ─── */
     footer {
@@ -1331,7 +1348,7 @@
       </ul>
 
       <div class="nav-right">
-        <a href="#access" class="btn btn-primary">Get Early Access</a>
+        <a href="#access" class="btn btn-primary">Request Early Access</a>
       </div>
 
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
@@ -1346,7 +1363,7 @@
   <a href="#features">Platform</a>
   <a href="#audience">Who It's For</a>
   <a href="#databases">Annotation</a>
-  <a href="#access" class="btn btn-primary">Get Early Access</a>
+  <a href="#access" class="btn btn-primary">Request Early Access</a>
 </nav>
 
 <main>
@@ -1376,7 +1393,7 @@
       <div class="hero-actions reveal d3">
         <a href="#access" class="btn btn-primary btn-lg">
           <i data-lucide="send" width="15" height="15" aria-hidden="true"></i>
-          Get Early Access
+          Request Early Access
         </a>
         <a href="#pipeline" class="btn btn-ghost btn-lg">
           See How It Works
@@ -1911,35 +1928,84 @@
     <div class="cta-box reveal">
       <h2 id="cta-h2">See Autoligo <em>With Your Own Data</em></h2>
       <p class="cta-sub">
-        We are onboarding early access partners now. Tell us about your team.
+        We are onboarding early access partners now. We&rsquo;ll review your request and follow up by email.
       </p>
 
+      <div
+        id="cta-fs-success"
+        class="cta-form-status"
+        role="status"
+        aria-live="polite"
+        data-fs-success
+      ></div>
+      <div
+        id="cta-fs-error"
+        class="cta-form-status cta-form-error"
+        role="alert"
+        aria-live="assertive"
+        data-fs-error
+      ></div>
+
       <form
-        action="mailto:support@autoligo.com"
-        method="GET"
-        enctype="text/plain"
+        id="early-access-form"
+        action="https://formspree.io/f/mdaydaeb"
+        method="POST"
         class="cta-form"
         aria-label="Early access request form"
       >
-        <input type="hidden" name="subject" value="Autoligo Early Access Request" />
+        <input type="hidden" name="_subject" value="Autoligo Early Access Request" />
+        <input type="hidden" name="source" value="landing-page-early-access" />
         <div class="cta-row">
-          <label for="cta-name" class="sr-only">Your full name</label>
-          <input type="text"  id="cta-name"  name="name"     placeholder="Your name"         autocomplete="name"         required />
-          <label for="cta-email" class="sr-only">Work email address</label>
-          <input type="email" id="cta-email" name="email"    placeholder="Work email"        autocomplete="email"        required />
+          <div>
+            <label for="cta-name" class="sr-only">Your full name</label>
+            <input
+              type="text"
+              id="cta-name"
+              name="name"
+              placeholder="Your name*"
+              autocomplete="name"
+              data-fs-field
+            />
+          </div>
+          <div>
+            <label for="cta-email" class="sr-only">Work email address</label>
+            <input
+              type="email"
+              id="cta-email"
+              name="email"
+              placeholder="Work email*"
+              autocomplete="email"
+              required
+              data-fs-field
+            />
+            <span class="field-error" data-fs-error="email"></span>
+          </div>
         </div>
         <label for="cta-org" class="sr-only">Organization or company</label>
-        <input type="text" id="cta-org"      name="org"      placeholder="Organization"      autocomplete="organization" />
+        <input
+          type="text"
+          id="cta-org"
+          name="organization"
+          placeholder="Organization"
+          autocomplete="organization"
+          data-fs-field
+        />
         <label for="cta-use-case" class="sr-only">Brief description of your use case (optional)</label>
-        <input type="text" id="cta-use-case" name="use_case" placeholder="Use case (optional)" />
-        <button type="submit" class="btn btn-primary cta-submit">
+        <input
+          type="text"
+          id="cta-use-case"
+          name="use_case"
+          placeholder="What are you trying to analyze? (optional)"
+          data-fs-field
+        />
+        <button type="submit" class="btn btn-primary cta-submit" data-fs-submit-btn>
           <i data-lucide="send" width="15" height="15" aria-hidden="true"></i>
-          Get Early Access
+          Request Early Access
         </button>
       </form>
 
       <p class="cta-note">
-        Or reach us directly at
+        Prefer email? Reach us at
         <a href="mailto:support@autoligo.com">support@autoligo.com</a>
       </p>
     </div>
@@ -1973,7 +2039,7 @@
       <div class="foot-col">
         <h4>Contact</h4>
         <a href="mailto:support@autoligo.com">support@autoligo.com</a>
-        <a href="#access">Get Early Access</a>
+        <a href="#access">Request Early Access</a>
       </div>
     </div>
 
@@ -2223,5 +2289,22 @@
     animate();
   })();
 </script>
+<script>
+  window.formspree = window.formspree || function () {
+    (formspree.q = formspree.q || []).push(arguments);
+  };
+  formspree('initForm', {
+    formElement: '#early-access-form',
+    formId: 'mdaydaeb',
+    onSuccess: function () {
+      var el = document.getElementById('cta-fs-success');
+      if (el) {
+        el.textContent =
+          'Thanks you. We received your request and will follow up by email within two business days.';
+      }
+    }
+  });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
